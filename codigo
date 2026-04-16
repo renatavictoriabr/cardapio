@@ -1,0 +1,896 @@
+cardapio.html
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio Digital IPHOME</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #f8d7da, #dee2e6);
+            color: #343a40;
+        }
+
+        header {
+            background-color: #dc3545;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid #c82333;
+        }
+
+        .logo {
+            font-family: 'Georgia', serif;
+            font-size: 3em;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            font-size: 2.5em;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 960px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #dc3545;
+            border-bottom: 2px solid #dc3545;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-family: 'Verdana', sans-serif;
+        }
+
+        
+        .destaques ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .destaques li {
+            background-color: #fff3cd;
+            margin-bottom: 10px;
+            padding: 15px; 
+            border: 1px solid #ffeeba;
+            border-radius: 5px;
+            font-size: 1.1em;
+            color: #856404;
+            cursor: pointer; 
+            transition: background-color 0.3s ease;
+        }
+
+        .destaques li:hover {
+            background-color: #ffeeba;
+        }
+
+        
+        #tabela-pratos,
+        #historico-bebidas-tabela {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        #tabela-pratos th,
+        #tabela-pratos td,
+        #historico-bebidas-tabela th,
+        #historico-bebidas-tabela td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: left;
+        }
+
+        #tabela-pratos th,
+        #historico-bebidas-tabela th {
+            background-color: #dc3545;
+            color: white;
+            font-family: 'Verdana', sans-serif;
+            text-transform: uppercase;
+        }
+
+        #tabela-pratos tbody tr:nth-child(even),
+        #historico-bebidas-tabela tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        #tabela-pratos tbody tr:hover,
+        #historico-bebidas-tabela tbody tr:hover {
+            background-color: #e9ecef;
+        }
+
+        .info-contato {
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #28a745;
+            padding: 20px;
+            margin: 30px 0;
+            border: 2px dashed #28a745;
+            border-radius: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #343a40;
+            color: white;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">IPHOME</div>
+        <h1>Nosso Cardápio</h1>
+    </header>
+    <main>
+        <section class="destaques">
+            <h2>Destaques do Dia</h2>
+            <ul>
+                <li onclick="location.href='salmao.html'">Prato do Chef: Salmão Grelhado com Legumes</li>
+                <li onclick="location.href='torta.html'">Sobremesa Especial: Torta de Limão</li>
+                <li onclick="location.href='suco.html'">Bebida Refrescante: Suco de Morango com Hortelã</li>
+            </ul>
+        </section>
+
+        <section class="menu-principal">
+            <h2>Pratos Principais</h2>
+            <table id="tabela-pratos">
+                <thead>
+                    <tr>
+                        <th>Prato</th>
+                        <th>Descrição</th>
+                        <th>Preço</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Filé Mignon</td>
+                        <td>Acompanha arroz biro-biro e batatas rústicas.</td>
+                        <td>R$ 65,00</td>
+                    </tr>
+                    <tr>
+                        <td>Frango à Parmegiana</td>
+                        <td>Com molho sugo e queijo gratinado, acompanha purê de batatas.</td>
+                        <td>R$ 48,00</td>
+                    </tr>
+                    <tr>
+                        <td>Risoto de Cogumelos</td>
+                        <td>Arroz arbóreo com mix de cogumelos frescos.</td>
+                        <td>R$ 55,00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="historico-bebidas">
+            <h2>Histórico de Pedidos de Líquidos/Bebidas</h2>
+            <table id="historico-bebidas-tabela">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Bebida</th>
+                        <th>Quantidade</th>
+                        <th>Preço Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>14/04/2026</td>
+                        <td>Suco de Laranja</td>
+                        <td>2</td>
+                        <td>R$ 18,00</td>
+                    </tr>
+                    <tr>
+                        <td>13/04/2026</td>
+                        <td>Água Mineral</td>
+                        <td>3</td>
+                        <td>R$ 9,00</td>
+                    </tr>
+                    <tr>
+                        <td>12/04/2026</td>
+                        <td>Refrigerante Cola</td>
+                        <td>1</td>
+                        <td>R$ 7,00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="contato">
+            <p class="info-contato">Entre em contato conosco para reservas ou pedidos!</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 IPHOME Restaurante. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+salmao.html
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salmão Grelhado com Legumes - IPHOME</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #f8d7da, #dee2e6);
+            color: #343a40;
+        }
+
+        header {
+            background-color: #dc3545;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid #c82333;
+        }
+
+        .logo {
+            font-family: 'Georgia', serif;
+            font-size: 3em;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            font-size: 2.5em;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 960px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #dc3545;
+            border-bottom: 2px solid #dc3545;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-family: 'Verdana', sans-serif;
+        }
+
+        .detalhes-prato {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+        }
+
+        .detalhes-prato p {
+            margin: 10px 0;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .preco {
+            font-size: 1.8em;
+            color: #dc3545;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .ingredientes-lista {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ffeeba;
+            margin: 15px 0;
+        }
+
+        .ingredientes-lista ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .ingredientes-lista li {
+            margin: 8px 0;
+            color: #856404;
+        }
+
+        .modo-preparo {
+            background-color: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #b3d9ff;
+            margin: 15px 0;
+        }
+
+        .modo-preparo ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .modo-preparo li {
+            margin: 8px 0;
+            color: #004085;
+        }
+
+        .botao-pedir {
+            background-color: #28a745;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .botao-pedir:hover {
+            background-color: #218838;
+        }
+
+        .botao-voltar {
+            background-color: #6c757d;
+            color: white;
+            padding: 10px 25px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .botao-voltar:hover {
+            background-color: #5a6268;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #343a40;
+            color: white;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">IPHOME</div>
+        <h1>Prato do Chef</h1>
+    </header>
+    <main>
+        <button class="botao-voltar" onclick="location.href='cardapio.html'">← Voltar ao Cardápio</button>
+
+        <section class="detalhes-prato">
+            <h2>Salmão Grelhado com Legumes</h2>
+            <p><strong>Descrição:</strong> Um prato sofisticado e saudável que combina salmão fresco grelhado na perfeição com uma seleção de legumes sazonais. O salmão é preparado com temperos delicados que realçam seu sabor natural, mantendo a maciez e suculência da carne.</p>
+            <p class="preco">R$ 72,00</p>
+
+            <div class="ingredientes-lista">
+                <h3 style="color: #856404; margin-top: 0;">Ingredientes:</h3>
+                <ul>
+                    <li>400g de filé de salmão fresco</li>
+                    <li>200g de brócolis</li>
+                    <li>150g de cenoura</li>
+                    <li>100g de abóbora</li>
+                    <li>50g de azeite extra virgem</li>
+                    <li>Sal e pimenta do reino a gosto</li>
+                    <li>Suco de 1 limão</li>
+                    <li>Alho e ervas finas (tomilho e alecrim)</li>
+                </ul>
+            </div>
+
+            <div class="modo-preparo">
+                <h3 style="color: #004085; margin-top: 0;">Modo de Preparo:</h3>
+                <ol>
+                    <li>Tempere o filé de salmão com sal, pimenta, alho picado e ervas finas. Deixe descansar por 10 minutos.</li>
+                    <li>Corte os legumes em tamanhos uniformes e tempere com azeite, sal e pimenta.</li>
+                    <li>Aqueça uma chapa ou grelha em fogo médio-alto até ficar bem quente.</li>
+                    <li>Coloque o salmão na grelha com a pele para baixo, deixe cozinhar por 4-5 minutos até dourar.</li>
+                    <li>Vire o salmão e cozinhe por mais 3-4 minutos até atingir o ponto desejado.</li>
+                    <li>Na mesma grelha, cozinhe os legumes até ficarem macios e com marcas de grelha (aproximadamente 5-7 minutos).</li>
+                    <li>Finalize com um fio de azeite extra virgem e suco de limão fresco.</li>
+                    <li>Sirva quente acompanhado de arroz integral ou batata doce.</li>
+                </ol>
+            </div>
+
+            <button class="botao-pedir" onclick="alert('Pedido adicionado ao carrinho! Obrigado por escolher IPHOME.')">Pedir Agora</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 IPHOME Restaurante. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
+
+
+
+
+
+
+torta.html
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torta de Limão - IPHOME</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #f8d7da, #dee2e6);
+            color: #343a40;
+        }
+
+        header {
+            background-color: #dc3545;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid #c82333;
+        }
+
+        .logo {
+            font-family: 'Georgia', serif;
+            font-size: 3em;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            font-size: 2.5em;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 960px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #dc3545;
+            border-bottom: 2px solid #dc3545;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-family: 'Verdana', sans-serif;
+        }
+
+        .detalhes-prato {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+        }
+
+        .detalhes-prato p {
+            margin: 10px 0;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .preco {
+            font-size: 1.8em;
+            color: #dc3545;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .ingredientes-lista {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ffeeba;
+            margin: 15px 0;
+        }
+
+        .ingredientes-lista ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .ingredientes-lista li {
+            margin: 8px 0;
+            color: #856404;
+        }
+
+        .modo-preparo {
+            background-color: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #b3d9ff;
+            margin: 15px 0;
+        }
+
+        .modo-preparo ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .modo-preparo li {
+            margin: 8px 0;
+            color: #004085;
+        }
+
+        .botao-pedir {
+            background-color: #28a745;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .botao-pedir:hover {
+            background-color: #218838;
+        }
+
+        .botao-voltar {
+            background-color: #6c757d;
+            color: white;
+            padding: 10px 25px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .botao-voltar:hover {
+            background-color: #5a6268;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #343a40;
+            color: white;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">IPHOME</div>
+        <h1>Sobremesa Especial</h1>
+    </header>
+    <main>
+        <button class="botao-voltar" onclick="location.href='cardapio.html'">← Voltar ao Cardápio</button>
+
+        <section class="detalhes-prato">
+            <h2>Torta de Limão</h2>
+            <p><strong>Descrição:</strong> Uma sobremesa clássica e irresistível que combina a acidez refrescante do limão com a cremosidade de um recheio suave. A base crocante de biscoito contrasta perfeitamente com o recheio macio, criando uma experiência sensorial única. Finalizada com um toque de calda de limão e cobertura de merengue leve.</p>
+            <p class="preco">R$ 28,00</p>
+
+            <div class="ingredientes-lista">
+                <h3 style="color: #856404; margin-top: 0;">Ingredientes:</h3>
+                <ul>
+                    <li><strong>Para a base:</strong></li>
+                    <li>200g de biscoito doce (tipo Maria ou Maisena)</li>
+                    <li>100g de manteiga derretida</li>
+                    <li>2 colheres de sopa de açúcar</li>
+                    <li><strong>Para o recheio:</strong></li>
+                    <li>1 lata de leite condensado</li>
+                    <li>4 gemas de ovos</li>
+                    <li>150ml de suco de limão fresco</li>
+                    <li>Raspas de limão (1 limão)</li>
+                    <li><strong>Para o merengue:</strong></li>
+                    <li>4 claras de ovos</li>
+                    <li>4 colheres de sopa de açúcar</li>
+                </ul>
+            </div>
+
+            <div class="modo-preparo">
+                <h3 style="color: #004085; margin-top: 0;">Modo de Preparo:</h3>
+                <ol>
+                    <li>Triture os biscoitos em um processador até formar uma farinha fina.</li>
+                    <li>Misture a farinha de biscoito com a manteiga derretida e o açúcar.</li>
+                    <li>Distribua a mistura em uma forma de torta e aperte bem para formar a base. Leve ao forno a 180°C por 10 minutos até dourar levemente.</li>
+                    <li>Em uma tigela, misture o leite condensado com as gemas até obter um creme homogêneo.</li>
+                    <li>Adicione o suco de limão e as raspas de limão ao creme, mexendo bem.</li>
+                    <li>Despeje o recheio sobre a base de biscoito já assada.</li>
+                    <li>Leve ao forno a 160°C por 15-20 minutos até o recheio ficar firme nas laterais mas ainda levemente mole no centro.</li>
+                    <li>Retire do forno e deixe esfriar completamente.</li>
+                    <li>Para o merengue, bata as claras em neve com o açúcar até formar picos firmes.</li>
+                    <li>Distribua o merengue sobre a torta já fria e leve ao forno a 200°C por 5-7 minutos até dourar levemente.</li>
+                    <li>Deixe esfriar e leve à geladeira por pelo menos 2 horas antes de servir.</li>
+                </ol>
+            </div>
+
+            <button class="botao-pedir" onclick="alert('Pedido adicionado ao carrinho! Obrigado por escolher IPHOME.')">Pedir Agora</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 IPHOME Restaurante. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
+
+
+
+
+
+
+suco.html
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suco de Morango com Hortelã - IPHOME</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #f8d7da, #dee2e6); 
+            color: #343a40;
+        }
+
+        header {
+            background-color: #dc3545;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid #c82333;
+        }
+
+        .logo {
+            font-family: 'Georgia', serif;
+            font-size: 3em;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            font-size: 2.5em;
+        }
+
+        main {
+            padding: 20px;
+            max-width: 960px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #dc3545;
+            border-bottom: 2px solid #dc3545;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-family: 'Verdana', sans-serif;
+        }
+
+        .detalhes-prato {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+        }
+
+        .detalhes-prato p {
+            margin: 10px 0;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .preco {
+            font-size: 1.8em;
+            color: #dc3545;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .ingredientes-lista {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ffeeba;
+            margin: 15px 0;
+        }
+
+        .ingredientes-lista ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .ingredientes-lista li {
+            margin: 8px 0;
+            color: #856404;
+        }
+
+        .modo-preparo {
+            background-color: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #b3d9ff;
+            margin: 15px 0;
+        }
+
+        .modo-preparo ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .modo-preparo li {
+            margin: 8px 0;
+            color: #004085;
+        }
+
+        .botao-pedir {
+            background-color: #28a745;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .botao-pedir:hover {
+            background-color: #218838;
+        }
+
+        .botao-voltar {
+            background-color: #6c757d;
+            color: white;
+            padding: 10px 25px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .botao-voltar:hover {
+            background-color: #5a6268;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #343a40;
+            color: white;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">IPHOME</div>
+        <h1>Bebida Refrescante</h1>
+    </header>
+    <main>
+        <button class="botao-voltar" onclick="location.href='cardapio.html'">← Voltar ao Cardápio</button>
+
+        <section class="detalhes-prato">
+            <h2>Suco de Morango com Hortelã</h2>
+            <p><strong>Descrição:</strong> Uma bebida refrescante e natural que combina o sabor doce e suave do morango com o aroma revigorante da hortelã fresca. Preparado na hora com frutas selecionadas e sem adição de açúcar refinado, é a escolha perfeita para acompanhar suas refeições ou se refrescar em um dia quente.</p>
+            <p class="preco">R$ 12,00</p>
+
+            <div class="ingredientes-lista">
+                <h3 style="color: #856404; margin-top: 0;">Ingredientes:</h3>
+                <ul>
+                    <li>400g de morango fresco e maduro</li>
+                    <li>300ml de água filtrada</li>
+                    <li>8-10 folhas de hortelã fresca</li>
+                    <li>2 colheres de sopa de mel ou açúcar (opcional)</li>
+                    <li>Suco de 1/2 limão</li>
+                    <li>Gelo (a gosto)</li>
+                    <li>Folhas de hortelã para decoração</li>
+                </ul>
+            </div>
+
+            <div class="modo-preparo">
+                <h3 style="color: #004085; margin-top: 0;">Modo de Preparo:</h3>
+                <ol>
+                    <li>Lave bem os morangos e retire os cabinhos. Corte-os em pedaços menores.</li>
+                    <li>Separe algumas folhas de hortelã para decoração e reserve.</li>
+                    <li>Em um liquidificador, coloque os morangos picados, a água filtrada e as folhas de hortelã.</li>
+                    <li>Bata em velocidade alta por 1-2 minutos até obter um suco homogêneo.</li>
+                    <li>Coe o suco em uma peneira fina para remover as sementes, se desejar uma textura mais lisa.</li>
+                    <li>Adicione o suco de limão fresco e mexa bem.</li>
+                    <li>Se preferir mais doce, adicione mel ou açúcar e mexa até dissolver completamente.</li>
+                    <li>Coloque gelo em um copo e despeje o suco.</li>
+                    <li>Decore com uma folha de hortelã fresca e um morango na borda do copo.</li>
+                    <li>Sirva imediatamente para aproveitar todo o frescor e os nutrientes.</li>
+                </ol>
+            </div>
+
+            <button class="botao-pedir" onclick="alert('Pedido adicionado ao carrinho! Obrigado por escolher IPHOME.')">Pedir Agora</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 IPHOME Restaurante. Todos os direitos reservados.</p>
+    </footer>
+</body>
+</html>
+
+
